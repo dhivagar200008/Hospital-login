@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hospital Patient Signup</title>
+</head>
+<body>
+
+    <h2>Hospital Management System</h2>
+    <h3>Patient Registration</h3>
+
+    <p>Register Number: 25ITDA10</p>
+    <p>Date: <span id="date"></span></p>
+    <p>Time: <span id="time"></span></p>
+
+    <form action="SignupServlet" method="post">
+
+        Patient Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        Password:
+        <input type="password" name="password" required>
+        <br><br>
+
+        Phone:
+        <input type="text" name="phone" required>
+        <br><br>
+
+        <input type="submit" value="Register">
+
+    </form>
+
+    <a href="login.html">Already registered? Login</a>
+
+  <script>
+    function updateDateTime() {
+
+        var now = new Date();
+
+        var date = now.getDate() + "/" +
+                   (now.getMonth() + 1) + "/" +
+                   now.getFullYear();
+
+        var time = now.toLocaleTimeString();
+
+        document.getElementById("date").textContent = date;
+        document.getElementById("time").textContent = time;
+    }
+
+    updateDateTime();
+    setInterval(updateDateTime, 1000);
+</script>
+
+</body>
+</html>
